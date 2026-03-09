@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャクリッカー</title>
+<style>
+
+body{
+font-family:sans-serif;
+text-align:center;
+background:#111;
+color:white;
+}
+
+#money{
+font-size:50px;
+margin:20px;
+}
+
+button{
+font-size:20px;
+padding:10px 20px;
+margin:10px;
+border:none;
+border-radius:10px;
+background:orange;
+cursor:pointer;
+}
+
+button:hover{
+background:red;
+}
+
+#icon{
+width:120px;
+margin:20px;
+}
+
+#inventory img{
+width:60px;
+margin:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🔥ガチャクリッカー🔥</h1>
+
+<h2>コイン</h2>
+<div id="money">0</div>
+
+<img id="icon" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+<br>
+
+<button onclick="clickCoin()">クリック！</button>
+
+<hr>
+
+<h2>🎲 ガチャ（100コイン）</h2>
+<button onclick="gacha()">ガチャ</button>
+
+<div id="result"></div>
+
+<hr>
+
+<h2>🎒 アイコン</h2>
+<div id="inventory"></div>
+
+<script>
+
+let money=0
+let inventory=[]
+
+const icons=[
+{name:"ネコ",url:"https://cdn-icons-png.flaticon.com/512/616/616408.png",rate:50},
+{name:"ドラゴン",url:"https://cdn-icons-png.flaticon.com/512/616/616554.png",rate:30},
+{name:"王冠",url:"https://cdn-icons-png.flaticon.com/512/616/616490.png",rate:15},
+{name:"神",url:"https://cdn-icons-png.flaticon.com/512/616/616494.png",rate:5}
+]
+
+function clickCoin(){
+money++
+update()
+}
+
+function gacha(){
+
+if(money<100){
+alert("コインが足りない")
+return
+}
+
+money-=100
+
+let r=Math.random()*100
+let sum=0
+
+for(let item of icons){
+
+sum+=item.rate
+
+if(r<=sum){
+
+inventory.push(item)
+
+document.getElementById("result").innerText=item.name+" GET!"
+
+updateInventory()
+
+break
+
+}
+
+}
+
+update()
+
+}
+
+function update(){
+
+document.getElementById("money").innerText=money
+
+}
+
+function updateInventory(){
+
+let div=document.getElementById("inventory")
+div.innerHTML=""
+
+inventory.forEach(item=>{
+
+let img=document.createElement("img")
+img.src=item.url
+
+img.onclick=()=>{
+document.getElementById("icon").src=item.url
+}
+
+div.appendChild(img)
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
